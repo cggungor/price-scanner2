@@ -61,6 +61,8 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      <!-- Add this button inside <div class="top-controls"> -->
+      <button id="helpBtn" class="ctrl-btn help-btn">? How to Use</button>
     }
     .status-pill {
       display: inline-block;
@@ -266,6 +268,64 @@
       font-weight: 800;
     }
     .cart-total-val { font-size: 1.45rem; color: var(--success); }
+/* Help Modal */
+.help-btn { display: inline-block; }
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: var(--card);
+  border: 1px solid #475569;
+  border-radius: 16px;
+  max-width: 400px;
+  width: 100%;
+  padding: 18px;
+  color: var(--text);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.modal-header h2 { margin: 0; font-size: 1.05rem; color: var(--accent); }
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.modal-steps {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+.modal-steps li { margin-bottom: 6px; }
+.modal-ok {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+    
   </style>
 </head>
 <body>
@@ -314,7 +374,24 @@
       </div>
     </div>
   </div>
-
+      <!-- Add this right before <script> -->
+<div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>How to Use the Scanner</h2>
+      <button id="closeHelpBtn" class="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <ol class="modal-steps">
+      <li>Tap <strong>Start Camera</strong> and allow camera access.</li>
+      <li>Line up the barcode with the <strong>red laser line</strong> inside the box.</li>
+      <li>For small barcodes, use the <strong>2x–5x zoom</strong> buttons, tap the video to refocus, or toggle <strong>Close-Up</strong>.</li>
+      <li>In dim lighting, tap <strong>Flash</strong>. If your phone has multiple cameras, try <strong>Lens</strong>.</li>
+      <li>No barcode? Type the UPC number manually and tap <strong>Add</strong>.</li>
+      <li>Use <strong>+ / −</strong> in the cart to adjust quantities, or <strong>Clear</strong> to start over.</li>
+    </ol>
+    <button id="okHelpBtn" class="modal-ok">Got it</button>
+  </div>
+</div>
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTkGRAGRL0uly7dGmFBYbVWDLrIzUJFS-Ilg_mVS3-VOpdw5qqa1EyPVG83x3vvBgQCNnP1KnO2dDJ8/pub?output=csv";
 
@@ -661,7 +738,18 @@
       lastScan.className = "last-scan";
       renderCart();
     });
+    const helpBtn = document.getElementById("helpBtn");
+const helpModal = document.getElementById("helpModal");
+const closeHelpBtn = document.getElementById("closeHelpBtn");
+const okHelpBtn = document.getElementById("okHelpBtn");
 
+function closeHelp() { helpModal.classList.remove("open"); }
+helpBtn.addEventListener("click", () => helpModal.classList.add("open"));
+closeHelpBtn.addEventListener("click", closeHelp);
+okHelpBtn.addEventListener("click", closeHelp);
+helpModal.addEventListener("click", (e) => { if (e.target === helpModal) closeHelp(); });
+
+    
     loadSheet();
   </script>
 </body>
