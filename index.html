@@ -566,12 +566,16 @@
           );
           if (rearCameras.length > 1) {
             lensBtn.style.display = "inline-block";
-            lensBtn.textContent = `Lens 1/${rearCameras.length}`;
+            currentCamIdx = 1; // Default to Lens 2
+            lensBtn.textContent = `Lens ${currentCamIdx + 1}/${rearCameras.length}`;
             lensBtn.onclick = () => {
               currentCamIdx = (currentCamIdx + 1) % rearCameras.length;
               lensBtn.textContent = `Lens ${currentCamIdx + 1}/${rearCameras.length}`;
               startCamera(rearCameras[currentCamIdx].deviceId);
             };
+            if (!deviceId) {
+              return startCamera(rearCameras[currentCamIdx].deviceId);
+            }
           }
         }
 
