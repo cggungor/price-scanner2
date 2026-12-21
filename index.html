@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Price Scanner</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/barcode-detector@2/dist/iife/polyfill.min.js"></script>
   <style>
     :root {
       --bg: #0f172a;
@@ -381,14 +382,15 @@
       <h2>How to Use the Scanner</h2>
       <button id="closeHelpBtn" class="modal-close" aria-label="Close">&times;</button>
     </div>
-    <ol class="modal-steps">
-      <li>Tap <strong>Start Camera</strong> and allow camera access.</li>
-      <li>Line up the barcode with the <strong>red laser line</strong> inside the box.</li>
-      <li>For small barcodes, use the <strong>2x–5x zoom</strong> buttons, tap the video to refocus, or toggle <strong>Close-Up</strong>.</li>
-      <li>In dim lighting, tap <strong>Flash</strong>. If your phone has multiple cameras, try <strong>Lens</strong>.</li>
-      <li>No barcode? Type the UPC number manually and tap <strong>Add</strong>.</li>
-      <li>Use <strong>+ / −</strong> in the cart to adjust quantities, or <strong>Clear</strong> to start over.</li>
-    </ol>
+      <ol class="modal-steps">
+        <li>Tap <strong>Start Camera</strong> and allow camera access.</li>
+        <li>Line up the barcode with the <strong>red laser line</strong> inside the box.</li>
+        <li>For the best results, use <strong>2x or 3x zoom</strong> and switch to <strong>Lens 2/2</strong>.</li>
+        <li>For very small barcodes, tap the video to refocus or toggle <strong>Close-Up</strong>.</li>
+        <li>In dim lighting, tap <strong>Flash</strong>.</li>
+        <li>No barcode? Type the UPC number manually and tap <strong>Add</strong>.</li>
+        <li>Use <strong>+ / −</strong> in the cart to adjust quantities, or <strong>Clear</strong> to start over.</li>
+      </ol>
     <button id="okHelpBtn" class="modal-ok">Got it</button>
   </div>
 </div>
@@ -470,7 +472,7 @@
               if (norm) productsMap.set(norm, row);
             }
           });
-          statusPill.textContent = `Ready (${productsMap.size} items)`;
+              statusPill.style.display = "none";
         },
         error: () => { statusPill.textContent = "Sheet load error"; }
       });
